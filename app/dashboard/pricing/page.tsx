@@ -7,6 +7,7 @@ import { PricingSimulator } from '@/components/dashboard/PricingSimulator';
 import { brl } from '@/lib/labels';
 import type { PricingItem } from '@/lib/pricing-engine';
 import { getAllPricingItems } from '@/lib/pricing-items';
+import { PRODUCT_PHOTOS } from '@/lib/pricing-photos';
 import './pricing.css';
 
 export const metadata: Metadata = { title: 'Preços · Painel · Evys Cakes' };
@@ -59,6 +60,7 @@ async function PricingContent() {
                   <div>
                     <b className="pr-name">{it.label}</b>
                     {it.description && <p className="ord-meta">{it.description}</p>}
+                    {it.options && <p className="ord-meta pr-flav">{flavors(it)}</p>}
                   </div>
                   {!it.active && <span className="st st-lost">Desativado</span>}
                 </div>
@@ -68,7 +70,7 @@ async function PricingContent() {
                   </span>
                   <b>{brl(it.price)}</b>
                 </div>
-                <PricingItemActions item={clientItem(it)} first={i === 0} last={i === g.items.length - 1} />
+                <PricingItemActions item={clientItem(it)} categories={categories} photos={PRODUCT_PHOTOS} first={i === 0} last={i === g.items.length - 1} />
               </li>
             ))}
           </ul>
@@ -93,6 +95,7 @@ async function PricingContent() {
                     <th scope="row">
                       {it.label} {!it.active && <span className="st st-lost">Desativado</span>}
                       {it.description && <small className="pr-desc">{it.description}</small>}
+                      {it.options && <small className="pr-desc">{flavors(it)}</small>}
                     </th>
                     <td>{UNIT_LABEL[it.unit]}</td>
                     <td>{fmtQty(it)}</td>
@@ -100,7 +103,7 @@ async function PricingContent() {
                       <b>{brl(it.price)}</b>
                     </td>
                     <td>
-                      <PricingItemActions item={clientItem(it)} first={i === 0} last={i === g.items.length - 1} />
+                      <PricingItemActions item={clientItem(it)} categories={categories} photos={PRODUCT_PHOTOS} first={i === 0} last={i === g.items.length - 1} />
                     </td>
                   </tr>
                 ))}
@@ -139,6 +142,11 @@ const clientItem = (it: PricingItem) => ({
   description: it.description,
   price: it.price,
   unit: it.unit,
+  category: it.category,
+  photo: it.photo,
+  options: it.options,
   essential: it.essential,
   active: it.active,
 });
+
+const flavors = (it: PricingItem) => (it.options ?? []).map((o) => `${o.name}: ${o.choices.join(', ')}`).join(' · ');

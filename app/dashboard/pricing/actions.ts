@@ -3,6 +3,7 @@
 import { revalidatePath, updateTag } from 'next/cache';
 import { z } from 'zod';
 import { hasSession } from '@/lib/dashboard/auth';
+import { PHOTO_SRCS } from '@/lib/pricing-photos';
 import { PRICING_TAG } from '@/lib/pricing-items';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 
@@ -40,18 +41,48 @@ const price = z
   .min(0, 'O valor não pode ser negativo.')
   .max(MAX_PRICE, `O valor máximo é R$ ${MAX_PRICE.toLocaleString('pt-BR')}.`);
 
-const UpdateSchema = z.object({ id: z.uuid(), label, description, price });
+const category = z
+  .string()
+  .trim()
+  .min(2, 'A categoria precisa ter de 2 a 40 caracteres.')
+  .max(40, 'A categoria precisa ter de 2 a 40 caracteres.')
+  .refine(noHtml, 'A categoria não pode ter os caracteres < ou >.');
+
+const photo = z
+  .string()
+  .transform((s) => s || null)
+  .refine((s) => s === null || PHOTO_SRCS.includes(s), 'Escolha uma das fotos da lista.');
+
+// Sabores: grupos como "Massa" e "Recheio", cada um com as escolhas da cliente. Não mudam o preço.
+const optionText = (what: string, max: number) =>
+  z
+    .string()
+    .trim()
+    .min(1, `Preencha ${what}.`)
+    .max(max, `${what[0].toUpperCase()}${what.slice(1)} pode ter até ${max} caracteres.`)
+    .refine(noHtml, 'Os sabores não podem ter os caracteres < ou >.');
+const options = z
+  .array(
+    z.object({
+      name: optionText('o nome do grupo de sabores', 30),
+      choices: z
+        .array(optionText('cada sabor', 40))
+        .min(1, 'Cada grupo de sabores precisa de pelo menos uma opção.')
+        .max(20, 'Cada grupo pode ter até 20 sabores.')
+        .refine((cs) => new Set(cs.map((c) => c.toLowerCase())).size === cs.length, 'Há sabores repetidos no mesmo grupo.'),
+    }),
+  )
+  .max(4, 'Use no máximo 4 grupos de sabores.')
+  .refine((gs) => new Set(gs.map((g) => g.name.toLowerCase())).size === gs.length, 'Há grupos de sabores com o mesmo nome.')
+  .transform((gs) => (gs.length ? gs : null));
+
+const UpdateSchema = z.object({ id: z.uuid(), label, description, price, category, photo, options });
 
 const CreateSchema = z
   .object({
     label,
     description,
-    category: z
-      .string()
-      .trim()
-      .min(2, 'A categoria precisa ter de 2 a 40 caracteres.')
-      .max(40, 'A categoria precisa ter de 2 a 40 caracteres.')
-      .refine(noHtml, 'A categoria não pode ter os caracteres < ou >.'),
+    category,
     unit: z.enum(['un', 'kg'], { error: 'Escolha se o preço é por unidade ou por kg.' }),
     price,
     minQty: z.number().refine((n) => Number.isFinite(n) && n > 0 && n <= 5000, 'Informe o pedido mínimo (maior que zero).'),
@@ -73,13 +104,41 @@ function refresh() {
   revalidatePath('/dashboard/pricing');
 }
 
-export async function updatePricingItem(input: { id: string; label: string; description: string; price: string }): Promise<PricingResult> {
+export type PricingItemUpdate = {
+  id: string;
+  label: string;
+  description: string;
+  price: string;
+  category: string;
+  photo: string;
+  options: { name: string; choices: string[] }[];
+};
+
+export async function updatePricingItem(input: PricingItemUpdate): Promise<PricingResult> {
   if (!(await hasSession())) return SESSION_EXPIRED;
   const parsed = UpdateSchema.safeParse({ ...input, price: parseMoney(input.price) });
   if (!parsed.success) return { ok: false, error: firstError(parsed.error) };
 
   const { id, ...fields } = parsed.data;
-  const { error } = await supabaseAdmin().from('pricing_items').update(fields).eq('id', id);
+  const db = supabaseAdmin();
+  const current = await db.from('pricing_items').select('category, sort_order').eq('id', id).maybeSingle();
+  if (current.error || !current.data) return DB_ERROR;
+
+  // Mudou de categoria: vai para o fim da nova (ou para o fim da lista, se a categoria for nova).
+  let sortOrder = current.data.sort_order;
+  if (fields.category !== current.data.category) {
+    const target = await db.from('pricing_items').select('sort_order').eq('category', fields.category);
+    const all = await db.from('pricing_items').select('sort_order').order('sort_order', { ascending: false }).limit(1);
+    if (target.error || all.error) return DB_ERROR;
+    sortOrder = target.data.length
+      ? Math.max(...target.data.map((r) => r.sort_order)) + 1
+      : (all.data[0]?.sort_order ?? 0) + 10;
+  }
+
+  const { error } = await db
+    .from('pricing_items')
+    .update({ ...fields, sort_order: sortOrder })
+    .eq('id', id);
   if (error) return DB_ERROR;
   refresh();
   return { ok: true, message: 'Item salvo. Vale para os próximos orçamentos.' };
