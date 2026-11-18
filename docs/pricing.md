@@ -12,7 +12,7 @@ A Evy edita os preços em **/dashboard/pricing** (aba "Preços"), sem desenvolve
 
 **Editar item:** nome, descrição, valor, categoria, foto (lista fixa em `lib/pricing-photos.ts`) e sabores (grupos como Massa e Recheio, sem efeito no preço).
 
-**Adicionar item:** use o formulário "Adicionar item" da tela. A `key` é gerada a partir de categoria + nome (sem acentos) e recebe um sufixo se já existir. Itens do seed (`essential`) só podem ter nome, descrição e valor editados, e nunca desativados.
+**Adicionar item:** use o formulário "Adicionar item" da tela. A `key` é gerada a partir de categoria + nome (sem acentos) e recebe um sufixo se já existir. Itens do seed (`essential`) podem ser editados, mas nunca desativados.
 
 **Segurança:** todo acesso a `pricing_items` fica no servidor (`lib/pricing-items.ts` com `server-only`, `lib/supabase-admin.ts` e as server actions de `app/dashboard/pricing/actions.ts`). O simulador recebe os itens como props.
 > ⚠️ **Antes de ir para produção**, `pricing_items` precisa estar no conjunto de tabelas com RLS. Configure `SUPABASE_SERVICE_ROLE_KEY` no servidor e depois rode `supabase/security-pricing.sql`.
@@ -21,4 +21,4 @@ A Evy edita os preços em **/dashboard/pricing** (aba "Preços"), sem desenvolve
 - **Cardápio do site:** o cardápio, o carrinho e o checkout ainda mostram os preços fixos de `lib/catalog.ts`. Se a Evy mudar um preço, a cliente vê o valor antigo no carrinho e o novo no orçamento. Os itens novos não aparecem no site. Mudar sabores também tem esse problema: o servidor recusa sabores que a Evy removeu (e grupos renomeados), mas o site continua oferecendo as opções antigas. Esses arquivos são de outra frente.
 - **Fase 2:** extras que a cliente seleciona no pedido.
 - **Histórico de alterações** de preço (quem mudou, quando, valor anterior).
-- **Preços por data** (ex.: Natal, Páscoa) e edição de mínimo, passo e opções dos itens existentes.
+- **Preços por data** (ex.: Natal, Páscoa) e edição de mínimo e passo dos itens existentes.
