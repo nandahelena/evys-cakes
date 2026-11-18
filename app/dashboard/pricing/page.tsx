@@ -46,6 +46,11 @@ async function PricingContent() {
 
   return (
     <>
+      {items.length === 0 && (
+        <p className="dash-empty pr-section" role="status">
+          Nenhum item encontrado na tabela de preços. Enquanto isso, os orçamentos usam os preços do cardápio.
+        </p>
+      )}
       {groups.map((g) => (
         <section key={g.category} className="pr-group" aria-labelledby={`pr-${g.category}`}>
           <h2 id={`pr-${g.category}`} className="pr-h2">
