@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 const ITEMS = [
   { href: '/dashboard', label: 'Pedidos', match: (p: string) => p === '/dashboard' || p.startsWith('/dashboard/orders') },
   { href: '/dashboard/calendar', label: 'Calendário', match: (p: string) => p.startsWith('/dashboard/calendar') },
+  { href: '/dashboard/pricing', label: 'Preços', match: (p: string) => p.startsWith('/dashboard/pricing') },
 ];
 
 export function DashNav() {

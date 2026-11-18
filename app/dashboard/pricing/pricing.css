@@ -1,0 +1,34 @@
+/* Tela "Preços" do painel. Reusa as classes de dashboard.css (ord-card, ord-table, qsum, st) e só acrescenta o que falta. */
+
+.pr-note { background: var(--urg-fundo); color: var(--urg-texto); border: 1px solid color-mix(in srgb, var(--urg) 45%, transparent); border-radius: 14px; padding: 10px 14px; font-size: 15px; margin: 0 0 18px; }
+.pr-left { text-align: left; }
+.pr-group { margin-bottom: 22px; }
+.pr-h2 { font-size: 21px; margin: 0 0 10px; }
+.pr-name { font: 700 17px/1.25 var(--ft); color: var(--tinta); display: block; padding-top: 4px; }
+.pr-card .ord-meta { margin: 4px 0 8px; font-size: 14px; }
+.pr-desc { display: block; font-weight: 400; font-size: 13.5px; color: var(--tinta-2); }
+.pr-off { opacity: 0.6; }
+.pr-off .act { opacity: 1; }
+
+.pr-act { align-items: center; }
+.ord-card > .pr-act .btn { flex: 1 1 auto; }
+.ord-card > .pr-act .pr-move { flex: 0 0 48px; }
+.pr-move { min-width: 44px; padding-left: 0; padding-right: 0; font-size: 18px; }
+.pr-act .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.pr-section { margin-bottom: 18px; }
+.pr-help { color: var(--tinta-2); font-size: 15px; margin: 0; }
+.pr-grid { display: grid; gap: 0 14px; }
+.pr-submit { margin-top: 16px; width: 100%; }
+
+.pr-sim-rows { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
+.pr-sim-rows li { display: grid; gap: 0 10px; align-items: end; padding-bottom: 10px; border-bottom: 1px dashed var(--linha); }
+.pr-sim-rows li .btn { margin-top: 10px; justify-self: start; }
+.pr-sum { margin-top: 16px; }
+
+@media (min-width: 640px) {
+  .pr-grid { grid-template-columns: 1fr 1fr; }
+  .pr-submit { width: auto; }
+  .pr-sim-rows li { grid-template-columns: 1fr 160px auto; }
+  .pr-sim-rows li .btn { margin-top: 0; }
+}

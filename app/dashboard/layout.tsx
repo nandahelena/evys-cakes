@@ -25,6 +25,7 @@ export default function DashboardLayout({ children }: LayoutProps<'/dashboard'>)
               <nav className="dash-nav" aria-label="Seções do painel">
                 <Link href="/dashboard">Pedidos</Link>
                 <Link href="/dashboard/calendar">Calendário</Link>
+                <Link href="/dashboard/pricing">Preços</Link>
               </nav>
             }
           >
