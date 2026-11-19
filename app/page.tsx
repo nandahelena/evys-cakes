@@ -3,10 +3,12 @@ import Link from "next/link";
 import { Sticker } from "@/components/Decor";
 import { HistoriaEvy } from "@/components/HistoriaEvy";
 import { Icon } from "@/components/Icon";
+import { InstagramLink } from "@/components/InstagramLink";
 import { Logo } from "@/components/Logo";
 import { GALLERY, PHOTO } from "@/components/photos";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Doodles } from "@/components/Sprite";
+import { waLink } from "@/lib/whatsapp";
 
 export default function Home() {
   return (
@@ -86,13 +88,28 @@ export default function Home() {
       </section>
 
       <footer className="foot">
-        <div className="w">
-          <Logo variant="m" className="mini" />
-          <p>
-            Evys Cakes · confeitaria artesanal.
-            <br />
-            Retirada com a Evy. Encomendas com pelo menos 7 dias de antecedência.
-          </p>
+        <div className="w foot-in">
+          <div className="foot-brand">
+            <Logo variant="m" className="mini" />
+            <p>
+              Evys Cakes · confeitaria artesanal.
+              <br />
+              Retirada com a Evy. Encomendas com pelo menos 7 dias de antecedência.
+            </p>
+          </div>
+          <div className="foot-contact">
+            <h2 className="foot-h">Conversar pelo WhatsApp</h2>
+            <a
+              className="btn foot-wa"
+              href={waLink("Oi, Evy! Vim pelo site e gostaria de fazer uma encomenda.")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="i-chat" />
+              Chamar a Evy no WhatsApp
+            </a>
+            <InstagramLink className="foot-ig" />
+          </div>
         </div>
       </footer>
     </>

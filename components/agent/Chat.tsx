@@ -1,13 +1,16 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Icon } from '@/components/Icon';
-import { Logo } from '@/components/Logo';
+import { InstagramLink } from '@/components/InstagramLink';
 import { saveAgentDraft, type AgentDraft } from '@/lib/agent/handoff';
 import { EVENT_TYPE_LABEL } from '@/lib/labels';
 import { waLink } from '@/lib/whatsapp';
+
+const AVATAR = '/evys-assistente-confeiteira.svg'; // foto de perfil da assistente
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 type ChatState = { messages: Msg[]; draft: AgentDraft; missing: string[]; ready: boolean };
@@ -143,7 +146,6 @@ export function Chat() {
   return (
     <div className="chat">
       <div className="chat-head">
-        <Logo variant="m" className="chat-avatar" />
         <div>
           <h1>Assistente da Evys Cakes</h1>
           <p>Conte da sua festa e a Evy monta o seu pedido.</p>
@@ -179,17 +181,32 @@ export function Chat() {
       </details>
 
       <div className="chat-log" role="log" aria-live="polite" aria-label="Conversa com a assistente">
-        {state.messages.map((m, i) => (
-          <div key={i} className={`bub ${m.role === 'user' ? 'me' : 'bot'}`}>
-            {m.content}
-          </div>
-        ))}
+        {state.messages.map((m, i) =>
+          m.role === 'user' ? (
+            <div key={i} className="bub me">
+              {m.content}
+            </div>
+          ) : (
+            <div key={i} className="bot-row">
+              {/* Em mensagens seguidas da assistente, a foto fica só na última (o "digitando" conta como a próxima). */}
+              {state.messages[i + 1]?.role === 'assistant' || (sending && i === state.messages.length - 1) ? (
+                <span className="bub-av" aria-hidden="true" />
+              ) : (
+                <BotAvatar />
+              )}
+              <div className="bub bot">{m.content}</div>
+            </div>
+          ),
+        )}
 
         {sending && (
-          <div className="bub bot typing" aria-label="A assistente está digitando">
-            <i />
-            <i />
-            <i />
+          <div className="bot-row">
+            <BotAvatar />
+            <div className="bub bot typing" aria-label="A assistente está digitando">
+              <i />
+              <i />
+              <i />
+            </div>
           </div>
         )}
 
@@ -257,6 +274,12 @@ export function Chat() {
           Prefiro escolher direto no cardápio
         </Link>
       </p>
+      <InstagramLink className="chat-ig" />
     </div>
   );
+}
+
+
+function BotAvatar() {
+  return <Image src={AVATAR} alt="" width={32} height={32} className="bub-av" />;
 }

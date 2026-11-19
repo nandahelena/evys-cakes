@@ -54,8 +54,20 @@ export function useCart() {
 export const readCart = () => parse(read());
 
 // Troca as linhas de um conjunto de itens (ex.: todos os sabores de uma categoria).
+// Mantém a posição: as linhas novas entram onde estava a primeira linha trocada, para os itens
+// não pularem para o fim da lista ao mudar a quantidade. Item que ainda não estava no carrinho vai para o fim.
 export function replaceLines(ids: string[], next: CartLine[]) {
-  write([...readCart().filter((l) => !ids.includes(l.id)), ...next.filter((l) => l.qty > 0)]);
+  const incoming = next.filter((l) => l.qty > 0);
+  const out: CartLine[] = [];
+  let placed = false;
+  for (const l of readCart()) {
+    if (!ids.includes(l.id)) out.push(l);
+    else if (!placed) {
+      out.push(...incoming);
+      placed = true;
+    }
+  }
+  write(placed ? out : [...out, ...incoming]);
 }
 
 export const setLine = (line: CartLine) => replaceLines([line.id], [line]);
