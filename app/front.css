@@ -19,7 +19,7 @@ button, .btn { touch-action: manipulation; }
 .btn-o { background: transparent; color: var(--primaria-escura); border: 1.5px solid var(--primaria-escura); }
 .btn-o:hover { background: var(--primaria-escura); color: #fff; }
 .btn-w { background: #fff; color: var(--primaria-escura); box-shadow: 0 8px 20px color-mix(in srgb, #000 16%, transparent); }
-.ico.big { width: 56px; height: 56px; }
+.ico.big { width: 56px; height: 56px; display: block; margin: 0 auto; } /* svg é block (reset do Tailwind): centraliza pela margem */
 
 /* selo */
 .stk { position: relative; aspect-ratio: 1; display: grid; place-items: center; transform: rotate(-8deg); }
@@ -165,7 +165,6 @@ body:has(.menu-page) .fab, body:has(.pw) .fab { padding: 12px; }
 .foot .w.foot-in { display: grid; gap: 22px; align-items: start; }
 .foot-brand { display: flex; align-items: center; gap: 14px; }
 .foot-contact { display: grid; justify-items: start; gap: 10px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, #fff 18%, transparent); }
-.foot-h { font: 700 20px/1.2 var(--ft); color: #fff; margin: 0; }
 .foot-wa { background: var(--ok); color: #fff; box-shadow: 0 4px 0 color-mix(in srgb, var(--ok) 60%, #000); }
 .foot-wa:hover { filter: brightness(1.06); }
 .foot-wa .ico { --ia: none; --ib: none; --id: #fff; }

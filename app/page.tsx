@@ -79,9 +79,8 @@ export default function Home() {
         <Doodles className="bg" />
         <div className="w">
           <h2>Vamos adoçar o seu evento?</h2>
-          <p>Monte o orçamento agora e veja o valor na hora.</p>
+          <p>Monte o orçamento agora e veja o valor na hora!</p>
           <Link className="btn btn-w btn-lg" href="/cardapio">
-            <Icon name="i-cake" />
             Fazer meu orçamento
           </Link>
         </div>
@@ -90,25 +89,12 @@ export default function Home() {
       <footer className="foot">
         <div className="w foot-in">
           <div className="foot-brand">
-            <Logo variant="m" className="mini" />
             <p>
-              Evys Cakes · confeitaria artesanal.
-              <br />
+            <div className="foot-links">
+            <InstagramLink className="foot-ig" />
+          </div>
               Retirada com a Evy. Encomendas com pelo menos 7 dias de antecedência.
             </p>
-          </div>
-          <div className="foot-contact">
-            <h2 className="foot-h">Conversar pelo WhatsApp</h2>
-            <a
-              className="btn foot-wa"
-              href={waLink("Oi, Evy! Vim pelo site e gostaria de fazer uma encomenda.")}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icon name="i-chat" />
-              Chamar a Evy no WhatsApp
-            </a>
-            <InstagramLink className="foot-ig" />
           </div>
         </div>
       </footer>
