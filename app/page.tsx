@@ -3,10 +3,12 @@ import Link from "next/link";
 import { Sticker } from "@/components/Decor";
 import { HistoriaEvy } from "@/components/HistoriaEvy";
 import { Icon } from "@/components/Icon";
+import { InstagramLink } from "@/components/InstagramLink";
 import { Logo } from "@/components/Logo";
 import { GALLERY, PHOTO } from "@/components/photos";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Doodles } from "@/components/Sprite";
+import { waLink } from "@/lib/whatsapp";
 
 export default function Home() {
   return (
@@ -77,22 +79,23 @@ export default function Home() {
         <Doodles className="bg" />
         <div className="w">
           <h2>Vamos adoçar o seu evento?</h2>
-          <p>Monte o orçamento agora e veja o valor na hora.</p>
+          <p>Monte o orçamento agora e veja o valor na hora!</p>
           <Link className="btn btn-w btn-lg" href="/cardapio">
-            <Icon name="i-cake" />
             Fazer meu orçamento
           </Link>
         </div>
       </section>
 
       <footer className="foot">
-        <div className="w">
-          <Logo variant="m" className="mini" />
-          <p>
-            Evys Cakes · confeitaria artesanal.
-            <br />
-            Retirada com a Evy. Encomendas com pelo menos 7 dias de antecedência.
-          </p>
+        <div className="w foot-in">
+          <div className="foot-brand">
+            <p>
+            <div className="foot-links">
+            <InstagramLink className="foot-ig" />
+          </div>
+              Retirada com a Evy. Encomendas com pelo menos 7 dias de antecedência.
+            </p>
+          </div>
         </div>
       </footer>
     </>

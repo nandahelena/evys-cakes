@@ -16,7 +16,7 @@ body:has(.dash) .fab { display: none; }
 
 /* Navegação: abas no celular (segunda linha, largura toda), inline no desktop */
 .dash-out { grid-area: out; }
-.dash-nav { grid-area: nav; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-bottom: 10px; }
+.dash-nav { grid-area: nav; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-bottom: 10px; }
 .dash-nav a { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: var(--r-pill); background: var(--superficie); color: var(--primaria-escura); font: 600 15px var(--fc); text-decoration: none; }
 .dash-nav a[aria-current="page"] { background: var(--primaria); color: #fff; }
 

@@ -19,7 +19,7 @@ button, .btn { touch-action: manipulation; }
 .btn-o { background: transparent; color: var(--primaria-escura); border: 1.5px solid var(--primaria-escura); }
 .btn-o:hover { background: var(--primaria-escura); color: #fff; }
 .btn-w { background: #fff; color: var(--primaria-escura); box-shadow: 0 8px 20px color-mix(in srgb, #000 16%, transparent); }
-.ico.big { width: 56px; height: 56px; }
+.ico.big { width: 56px; height: 56px; display: block; margin: 0 auto; } /* svg é block (reset do Tailwind): centraliza pela margem */
 
 /* selo */
 .stk { position: relative; aspect-ratio: 1; display: grid; place-items: center; transform: rotate(-8deg); }
@@ -152,13 +152,28 @@ body:has(dialog.sheet[open]) { overflow: hidden; }
 .gal { gap: 12px; }
 
 /* barra fixa (total) e botão do WhatsApp: respeitam a área segura do iPhone */
-.dock { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+.dock { padding-bottom: calc(14px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; border: 1px solid var(--linha); border-bottom: 0; }
 .dock.wide { width: min(100%, 640px); }
 .fab { bottom: calc(18px + env(safe-area-inset-bottom)); }
 body:has(.dock) .fab { bottom: calc(96px + env(safe-area-inset-bottom)); }
 body:has(.menu-page) .fab span, body:has(.pw) .fab span { display: none; }
 body:has(.menu-page) .fab, body:has(.pw) .fab { padding: 12px; }
-.foot { padding-bottom: 96px; }
+/* rodapé enxuto; no celular, reserva só a altura do botão do WhatsApp (fixo no canto) */
+.foot { padding: 16px 0 calc(72px + env(safe-area-inset-bottom)); }
+.foot p { margin: 0; }
+/* dois blocos: marca (esquerda) e contato (direita); no celular, um embaixo do outro */
+.foot .w.foot-in { display: grid; gap: 22px; align-items: start; }
+.foot-brand { display: flex; align-items: center; gap: 14px; }
+.foot-contact { display: grid; justify-items: start; gap: 10px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, #fff 18%, transparent); }
+.foot-wa { background: var(--ok); color: #fff; box-shadow: 0 4px 0 color-mix(in srgb, var(--ok) 60%, #000); }
+.foot-wa:hover { filter: brightness(1.06); }
+.foot-wa .ico { --ia: none; --ib: none; --id: #fff; }
+.foot-ig { color: #fff; font-size: 14px; margin-top: 6px; }
+@media (min-width: 860px) {
+  .foot { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .foot .w.foot-in { grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+  .foot-contact { padding-top: 0; padding-left: 40px; border-top: 0; border-left: 1px solid color-mix(in srgb, #fff 18%, transparent); }
+}
 
 /* celular pequeno */
 @media (max-width: 400px) {

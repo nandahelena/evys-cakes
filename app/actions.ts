@@ -1,7 +1,8 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { calculateQuote, eventDateError, todayInSaoPaulo } from '@/lib/pricing';
+import { eventDateError, todayInSaoPaulo } from '@/lib/pricing';
+import { getQuoteForOrder } from '@/lib/pricing-items';
 import { supabaseServer } from '@/lib/supabase-server';
 import type { CartLine } from '@/lib/types';
 
@@ -45,7 +46,7 @@ export async function createOrder(_prev: OrderState, formData: FormData): Promis
 
   const items = parseItems(get('items'));
   if (!items) return fail('Não foi possível ler o seu pedido. Tente de novo.');
-  const quote = calculateQuote(items);
+  const quote = await getQuoteForOrder(items);
   if (!quote.ok) return fail(quote.errors[0]);
 
   const db = supabaseServer();
